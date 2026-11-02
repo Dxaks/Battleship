@@ -1,7 +1,7 @@
 import { createBoard } from "./gameBoard.js";
 import { createShips, getShips } from "./ship.js";
 
-class Player {
+export class Player {
 
     constructor(name) {
         this.name = name;
@@ -11,6 +11,10 @@ class Player {
 
         // create ships for the player
         createShips(this.name);
+    }
+
+    getPlayerName() {
+        return this.name;
     }
 
     getPlayerShips(playerName) {

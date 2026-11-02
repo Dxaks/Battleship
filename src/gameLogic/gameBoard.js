@@ -1,6 +1,6 @@
 import { getShips } from "./ship.js";
 
-class GameBoard {
+export class GameBoard {
 
     #board = [];
 

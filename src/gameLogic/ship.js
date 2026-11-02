@@ -2,7 +2,7 @@ class ShipManager {
     static ships = {};  
 }
 
-class Ship {
+export class Ship {
 
     #name;
     #length;
@@ -31,10 +31,6 @@ class Ship {
         }
 
         return false;
-    }
-
-    checkLife() {
-        console.log(this.#life)
     }
 
     isSunk() {
