@@ -55,23 +55,25 @@ export function hit(ship) {
 
 
 export function sunk(ship) {
-
-    if(ship.isSunk()) {
-        return ship;
-    }
-    return false;
-}
+    return ship.isSunk() === true;
+};
     
 
-export function isAllSunk(player, getAllShips) {
-    let ships = getAllShips()
-    let playerShips = ships[player.name]
+export function isAllSunk(player) {
+    
+    let playerShips = player.getPlayerShips();
+    const ships = Object.values(playerShips);
 
-    for (const ship of playerShips) {
-        if(playerShips[ship].isSunk() === false) {
+    let index = 0;
+
+    for (let i = 0; i < ships.length; i++) {
+
+        if(ships[index].isSunk() === false) {
             return false;
-        }
+        };
+        index++;
     }
+
     return true;
 }
 

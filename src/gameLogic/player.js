@@ -3,6 +3,9 @@ import { createShips, getShips } from "./ship.js";
 
 export class Player {
 
+    successfullHit = {};
+    missedHit = {};
+
     constructor(name) {
         this.name = name;
 
@@ -17,34 +20,51 @@ export class Player {
         return this.name;
     }
 
-    getPlayerShips(playerName) {
-        let ships = getShips();
-        console.log(ships)
-        return ships[playerName];
+    getPlayerBoard() {
+        return this.playerBoard.getBoard();
     }
 
-    placePlayerShip(name, shipName, coord, orientation) {
+    getPlayerShips() {
+        let ships = getShips();
+        return ships[this.name];
+    }
 
-        let playerShips = this.getPlayerShips(name);
-        let targetShip = playerShips[shipName];
-        this.playerBoard.placeShip(targetShip, coord, orientation)
+    placePlayerShip(targetShip, coord, orientation) {
+
+        return this.playerBoard.placeShip(targetShip, coord, orientation)
 
     }
 
     sendAttack(player, coord) {
-        const board = player.playerBoard; 
-        return board.receiveAttack(coord);
+        const gameboard = player.playerBoard;
+        return gameboard.receiveAttack(coord);
     }
 
+    recordSuccessHit(coord) {
+        const [x, y] = coord;
+        this.successfullHit[`${x}-${y}`] = coord;
+    }
+
+    recordMissedHit(coord) {
+        const [x, y] = coord;
+        this.missedHit[`${x}-${y}`] = coord;
+    }
 }
 
-// const player1 = new Player("zaks");
-// const player2 = new Player("nass");
-// player1.placePlayerShip(player1.name, "destroyer", [0,0], "horizontal")
 
-// console.log(player2.sendAttack(player1, [0,0]))
+export function createPlayer(playerName) {
+    return new Player(playerName);
+}
 
-// const myShip = getShips()
-// let destroyer = myShip["zaks"]["destroyer"]
 
-// destroyer.checkLife()
+// this function create two players along with their game board and ships
+// each player ships is stored inside the shipManager
+export function createPlayers(player1Name, player2Name = "computer") {
+    const player1 = createPlayer(player1Name);
+    const player2 = createPlayer(player2Name);
+
+    return {
+        player1,
+        player2
+    }
+};
