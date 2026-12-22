@@ -472,10 +472,6 @@ function playerMoves(players = []) {
                 return;
             }
 
-                                displayWinner(activePlayer, () => {
-                        renderGameContainersForEachPlayer(document.querySelector("#content"), players);
-                    });
-
             const sendAttack = dropToken(boardCellCoord, activePlayer, opponentPlayer);
 
             if(sendAttack) {
